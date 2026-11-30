@@ -1,0 +1,13 @@
+
+FROM ollama/ollama
+
+COPY application/entrypoint.sh /usr/local/bin/entrypoint.sh
+
+RUN chmod +x /usr/local/bin/entrypoint.sh
+
+ENV OLLAMA_MODEL=qwen2.5:0.5b
+
+EXPOSE 11434
+
+ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]
+CMD []

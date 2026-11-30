@@ -1,0 +1,6 @@
+.auth
+.venv
+commands.txt
+__pycache__
+deployments/api-eg/tls.crt
+deployments/api-eg/tls.key

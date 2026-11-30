@@ -1,0 +1,71 @@
+{
+  "version": 4,
+  "terraform_version": "1.17.2",
+  "serial": 4,
+  "lineage": "2283b9cc-04b1-fc82-963a-b026cc021d24",
+  "outputs": {
+    "context": {
+      "value": "kind-dev-kind",
+      "type": "string"
+    }
+  },
+  "resources": [
+    {
+      "mode": "managed",
+      "type": "kind_cluster",
+      "name": "mlops",
+      "provider": "provider[\"registry.terraform.io/tehcyx/kind\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "client_certificate": "-----BEGIN CERTIFICATE-----\nMIIDKTCCAhGgAwIBAgIIS0PKdS02QjUwDQYJKoZIhvcNAQELBQAwFTETMBEGA1UE\nAxMKa3ViZXJuZXRlczAeFw0yNjExMzAwNjE5NDZaFw0yNzExMzAwNjI0NDZaMDwx\nHzAdBgNVBAoTFmt1YmVhZG06Y2x1c3Rlci1hZG1pbnMxGTAXBgNVBAMTEGt1YmVy\nbmV0ZXMtYWRtaW4wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQCk6zHI\nq7u92pn7KmvJLJRbb8QQrTPaTFDQtMIVlOywBpwwO0k43hzr+zW9giomFMW1LK+w\nYwQKVZm9YFdDEyO2jdTibVuRLjy/0NNAdTnD8aVM6zXlRhXroT6rZb7YyIyi6sAJ\nDOT8Qbbqv9h9XNhrD9fNxSYvM2vbIR6OfeQQOoD8xgrRS0eQx++s2hcaUTWRJitX\n2kfZzyJ5V+Gtae5B1iG1Nn00ALwuWwPMC+miuiUUrmBIOTCThB0qxIAxCCKjm3Kh\nhiOuAybx4jn+xK10gInCB9kry5xSttMb5Bn2/kTo5zdUIyTPgvOsV7jT2/TRq+OG\nsn55F8gSru/QtClHAgMBAAGjVjBUMA4GA1UdDwEB/wQEAwIFoDATBgNVHSUEDDAK\nBggrBgEFBQcDAjAMBgNVHRMBAf8EAjAAMB8GA1UdIwQYMBaAFO80lYJSUAe8xr99\nkXxqe9e+LxUsMA0GCSqGSIb3DQEBCwUAA4IBAQCGwf8f3bbXduZzhI5ooJDE+xBR\nksAFrvtPp/JKGxasGuhmFhDnTV1Dgl+bEoA3gE2BrtmQ6PK6IX3PDvI90uV6y9vT\nCxioT7j/RKEo9X3u4FVhr0PzEy3Go3V5FSZl4UG+zS0kTMVezeKeAuriJu3Ye7+9\nnXQ5S2x/dNyZ+8Eqlkkj5ABwlVSqb9yzqSCem9dyykO8E1BioCYtzoHoA7H+qvIa\nBHPTvKKnEZLEwGxTCFNqLd/3RzCIK87svEb83g1fPUxMg7acVxf9+wWYA7os8TqL\nv0EkWQU0YwqYPRyEAg8gzsQRsjztBYSz3wr7EH3NXLR/CMcM4nB1mnM3CgBt\n-----END CERTIFICATE-----\n",
+            "client_key": "-----BEGIN RSA PRIVATE KEY-----\nMIIEpAIBAAKCAQEApOsxyKu7vdqZ+yprySyUW2/EEK0z2kxQ0LTCFZTssAacMDtJ\nON4c6/s1vYIqJhTFtSyvsGMEClWZvWBXQxMjto3U4m1bkS48v9DTQHU5w/GlTOs1\n5UYV66E+q2W+2MiMourACQzk/EG26r/YfVzYaw/XzcUmLzNr2yEejn3kEDqA/MYK\n0UtHkMfvrNoXGlE1kSYrV9pH2c8ieVfhrWnuQdYhtTZ9NAC8LlsDzAvporolFK5g\nSDkwk4QdKsSAMQgio5tyoYYjrgMm8eI5/sStdICJwgfZK8ucUrbTG+QZ9v5E6Oc3\nVCMkz4LzrFe409v00avjhrJ+eRfIEq7v0LQpRwIDAQABAoIBABId8kSgtQmou5Sv\ndtLNTmjzEL9iP5mCG7ipus6DIzM9LqhPwv33zIaR/LfaVkYDryp1g8FlRzrZZ3+5\n1yw7rIcv8oyDRfVfdnX9+08P8a4YXDfkePG8bskJWCidD0eiVGzLTBhSbc9WasFE\nHQS8j9vHDEaDG2xBAl66tzAhHU446e+98U1m76TdpnUuWsRANq3g2gJOWPNzUdBK\n9r3okMG88uNlQjxx/NNA6uHk1k7sUj/wrZHEYAYQeHA+LLyyBHsbDgjKqUghocwx\nF+c7irILYpIpzrSj9ln7rMXYEI8zE8LRWWCGsyflrSWQxFMmpsmZLLCJyhIiT6Qc\n0djVuIECgYEAz+kZ9EmiqNTfVHN0SmlKKRXC9imqMoZ8Azp8QmWGS4Dc8y/jnjD5\n8aKRzVTZU1vAljLZEL3VWTeLhGT6JLUJD7GiIWm29C7zfMPlPpdhCc46ns+3Hb/v\nouCepScTFlYuMCM+7eR39L+Ox14FjJMb9EC7OtTM//bbhifcDoUX0oECgYEAyxBw\n1Dg/xoxbaWVIbjXIvF3R52RCR6Wz+QREJM5FE584s565hcEBTj6QJ7KtqfeWQZZm\nQz1NW7VYrKjlQfnhaY9n4UTetDlaTbeeknXmGq1K/5qiM0Dz2hXfr74QGPir/bv2\nwamN707F5IqPMb/jeTkztg6h7hewoQ40k8FuB8cCgYEAj5lvjLODPlrw+XJYwsBg\nMWpPYxg57nXGl7BAfNeEXwfdE7Zi3zLynztqusg85n870EHEfPSws9NScJoRz2Ke\npJFK6wsKCzOWhvkCkC2cH1qqUGAlGM4lpHjB+k23uDjD5AmkAElJtOjNo9PDv2kn\n6JcA+kxaXvxQeSN0sS6p2oECgYAuzjFTmUuJ9lwzpPbXAGqukGmLjl6AqT8cjNEw\nMqNVbIPjUxisLdqhMGaF3/eLj9gAcixMH1svYlN4KM3/MRu1+yoUkI1MuVOJSmOw\nmqBZUcxRslDkw3nxsM0IcyS+vMLYD3VHGk/u8xdGIHH1I6fJD1hOBH1qpec+mEmi\nLRmxjQKBgQDAyMkTKqdU+tu8lmrSDJCc2PzsZCjHUPKer/KgTukMIDShmNkpt03K\nI5uGTCygvxyeGw+rT5UECcsEpiPiq0hR2vlMsZyg/266uzlo49XM9Ac3O/T+GgXt\nmTyZB5Sq0D/A0RZ9NxnX9VNUnpeMcqx1I0FBWijNFCzb1BeCeTF7rQ==\n-----END RSA PRIVATE KEY-----\n",
+            "cluster_ca_certificate": "-----BEGIN CERTIFICATE-----\nMIIDBTCCAe2gAwIBAgIIcuVeYqeEJZkwDQYJKoZIhvcNAQELBQAwFTETMBEGA1UE\nAxMKa3ViZXJuZXRlczAeFw0yNjExMzAwNjE5NDZaFw0zNjExMjcwNjI0NDZaMBUx\nEzARBgNVBAMTCmt1YmVybmV0ZXMwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEK\nAoIBAQDGsQmzaxuNnyqICqMw5MKK/4YKFmcywVA2skto/82u39NYWW2GqsUtOfA2\nlUYuTBnkyNP4W5fhF14z0qHWpp9N1YG6yNlr4i49bcNhgYZzsCMSX8dzunsUVHPg\nmZkJ9Z7gcPFZBkc8Gn3DGCpoMxqi0IugukL31rUiNYHYkj/lS2KLyvop3eqWrWHj\nOkz+oTnn5xFqZ5GH70OQPNtpcTcI86jgEcikEQyKBQLhkhImJqPPVtnSCHgaKlhK\nWWL1ACZYsGwjm4v/7V8Y3BzUGEWZhey3lCVDaV3az6sq3yGeQWYFh4hg63C+yrop\nYfIIlvAOPGmqClt7eHBIyLbke+vxAgMBAAGjWTBXMA4GA1UdDwEB/wQEAwICpDAP\nBgNVHRMBAf8EBTADAQH/MB0GA1UdDgQWBBTvNJWCUlAHvMa/fZF8anvXvi8VLDAV\nBgNVHREEDjAMggprdWJlcm5ldGVzMA0GCSqGSIb3DQEBCwUAA4IBAQDCeJkEwueY\nC7GVb8WZBLpd1McNQ1OmOdxehmR3OYOtaEwscpr38D86S274NNWDo4z18dxKoUzR\nfc0M/KA3Bfksh4on9UsvYIvmABuuEcw92bgc2GFskFuVlvR3jJwqOrlS/jOMRJS6\nJoTJTGsnNckLYtlNhgnRM2De+Z3sQPZXLE55yacAV3EnIj+N38EBVyxgfhomz/rF\nNvDdz8znKPWQ6/VYiOL4e0u8AT0TK7VsH4/DaTIPvu+FrKGQ0Xij1Jl1GeaDCY15\nIViCM0VngCbBbX18orPgO5aBW6kz5ChYb2hs5M8sMbAd87bZpdu61pWliHVVpe5g\nzNaqq59ZnUip\n-----END CERTIFICATE-----\n",
+            "completed": true,
+            "context_name": "kind-dev-kind",
+            "endpoint": "https://127.0.0.1:33761",
+            "id": "dev-kind-localhost:9001/kindest/node:default",
+            "kind_config": [
+              {
+                "api_version": "kind.x-k8s.io/v1alpha4",
+                "containerd_config_patches": [],
+                "feature_gates": {},
+                "kind": "Cluster",
+                "networking": [],
+                "node": [
+                  {
+                    "extra_mounts": [],
+                    "extra_port_mappings": [
+                      {
+                        "container_port": 30080,
+                        "host_port": 8080,
+                        "listen_address": "",
+                        "protocol": ""
+                      }
+                    ],
+                    "image": "",
+                    "kubeadm_config_patches": [],
+                    "labels": {},
+                    "role": "control-plane"
+                  }
+                ],
+                "runtime_config": {}
+              }
+            ],
+            "kubeconfig": "apiVersion: v1\nclusters:\n- cluster:\n    certificate-authority-data: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSURCVENDQWUyZ0F3SUJBZ0lJY3VWZVlxZUVKWmt3RFFZSktvWklodmNOQVFFTEJRQXdGVEVUTUJFR0ExVUUKQXhNS2EzVmlaWEp1WlhSbGN6QWVGdzB5TmpFeE16QXdOakU1TkRaYUZ3MHpOakV4TWpjd05qSTBORFphTUJVeApFekFSQmdOVkJBTVRDbXQxWW1WeWJtVjBaWE13Z2dFaU1BMEdDU3FHU0liM0RRRUJBUVVBQTRJQkR3QXdnZ0VLCkFvSUJBUURHc1FtemF4dU5ueXFJQ3FNdzVNS0svNFlLRm1jeXdWQTJza3RvLzgydTM5TllXVzJHcXNVdE9mQTIKbFVZdVRCbmt5TlA0VzVmaEYxNHowcUhXcHA5TjFZRzZ5TmxyNGk0OWJjTmhnWVp6c0NNU1g4ZHp1bnNVVkhQZwptWmtKOVo3Z2NQRlpCa2M4R24zREdDcG9NeHFpMEl1Z3VrTDMxclVpTllIWWtqL2xTMktMeXZvcDNlcVdyV0hqCk9reitvVG5uNXhGcVo1R0g3ME9RUE50cGNUY0k4NmpnRWNpa0VReUtCUUxoa2hJbUpxUFBWdG5TQ0hnYUtsaEsKV1dMMUFDWllzR3dqbTR2LzdWOFkzQnpVR0VXWmhleTNsQ1ZEYVYzYXo2c3EzeUdlUVdZRmg0aGc2M0MreXJvcApZZklJbHZBT1BHbXFDbHQ3ZUhCSXlMYmtlK3Z4QWdNQkFBR2pXVEJYTUE0R0ExVWREd0VCL3dRRUF3SUNwREFQCkJnTlZIUk1CQWY4RUJUQURBUUgvTUIwR0ExVWREZ1FXQkJUdk5KV0NVbEFIdk1hL2ZaRjhhbnZYdmk4VkxEQVYKQmdOVkhSRUVEakFNZ2dwcmRXSmxjbTVsZEdWek1BMEdDU3FHU0liM0RRRUJDd1VBQTRJQkFRRENlSmtFd3VlWQpDN0dWYjhXWkJMcGQxTWNOUTFPbU9keGVobVIzT1lPdGFFd3NjcHIzOEQ4NlMyNzROTldEbzR6MThkeEtvVXpSCmZjME0vS0EzQmZrc2g0b245VXN2WUl2bUFCdXVFY3c5MmJnYzJHRnNrRnVWbHZSM2pKd3FPcmxTL2pPTVJKUzYKSm9USlRHc25OY2tMWXRsTmhnblJNMkRlK1ozc1FQWlhMRTU1eWFjQVYzRW5JaitOMzhFQlZ5eGdmaG9tei9yRgpOdkRkejh6bktQV1E2L1ZZaU9MNGUwdThBVDBUSzdWc0g0L0RhVElQdnUrRnJLR1EwWGlqMUpsMUdlYURDWTE1CklWaUNNMFZuZ0NiQmJYMThvclBnTzVhQlc2a3o1Q2hZYjJoczVNOHNNYkFkODdiWnBkdTYxcFdsaUhWVnBlNWcKek5hcXE1OVpuVWlwCi0tLS0tRU5EIENFUlRJRklDQVRFLS0tLS0K\n    server: https://127.0.0.1:33761\n  name: kind-dev-kind\ncontexts:\n- context:\n    cluster: kind-dev-kind\n    user: kind-dev-kind\n  name: kind-dev-kind\ncurrent-context: kind-dev-kind\nkind: Config\nusers:\n- name: kind-dev-kind\n  user:\n    client-certificate-data: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSURLVENDQWhHZ0F3SUJBZ0lJUzBQS2RTMDJRalV3RFFZSktvWklodmNOQVFFTEJRQXdGVEVUTUJFR0ExVUUKQXhNS2EzVmlaWEp1WlhSbGN6QWVGdzB5TmpFeE16QXdOakU1TkRaYUZ3MHlOekV4TXpBd05qSTBORFphTUR3eApIekFkQmdOVkJBb1RGbXQxWW1WaFpHMDZZMngxYzNSbGNpMWhaRzFwYm5NeEdUQVhCZ05WQkFNVEVHdDFZbVZ5CmJtVjBaWE10WVdSdGFXNHdnZ0VpTUEwR0NTcUdTSWIzRFFFQkFRVUFBNElCRHdBd2dnRUtBb0lCQVFDazZ6SEkKcTd1OTJwbjdLbXZKTEpSYmI4UVFyVFBhVEZEUXRNSVZsT3l3QnB3d08wazQzaHpyK3pXOWdpb21GTVcxTEsrdwpZd1FLVlptOVlGZERFeU8yamRUaWJWdVJMankvME5OQWRUbkQ4YVZNNnpYbFJoWHJvVDZyWmI3WXlJeWk2c0FKCkRPVDhRYmJxdjloOVhOaHJEOWZOeFNZdk0ydmJJUjZPZmVRUU9vRDh4Z3JSUzBlUXgrK3MyaGNhVVRXUkppdFgKMmtmWnp5SjVWK0d0YWU1QjFpRzFObjAwQUx3dVd3UE1DK21pdWlVVXJtQklPVENUaEIwcXhJQXhDQ0tqbTNLaApoaU91QXlieDRqbit4SzEwZ0luQ0I5a3J5NXhTdHRNYjVCbjIva1RvNXpkVUl5VFBndk9zVjdqVDIvVFJxK09HCnNuNTVGOGdTcnUvUXRDbEhBZ01CQUFHalZqQlVNQTRHQTFVZER3RUIvd1FFQXdJRm9EQVRCZ05WSFNVRUREQUsKQmdnckJnRUZCUWNEQWpBTUJnTlZIUk1CQWY4RUFqQUFNQjhHQTFVZEl3UVlNQmFBRk84MGxZSlNVQWU4eHI5OQprWHhxZTllK0x4VXNNQTBHQ1NxR1NJYjNEUUVCQ3dVQUE0SUJBUUNHd2Y4ZjNiYlhkdVp6aEk1b29KREUreEJSCmtzQUZydnRQcC9KS0d4YXNHdWhtRmhEblRWMURnbCtiRW9BM2dFMkJydG1RNlBLNklYM1BEdkk5MHVWNnk5dlQKQ3hpb1Q3ai9SS0VvOVgzdTRGVmhyMFB6RXkzR28zVjVGU1psNFVHK3pTMGtUTVZlemVLZUF1cmlKdTNZZTcrOQpuWFE1UzJ4L2ROeVorOEVxbGtrajVBQndsVlNxYjl5enFTQ2VtOWR5eWtPOEUxQmlvQ1l0em9Ib0E3SCtxdklhCkJIUFR2S0tuRVpMRXdHeFRDRk5xTGQvM1J6Q0lLODdzdkViODNnMWZQVXhNZzdhY1Z4Zjkrd1dZQTdvczhUcUwKdjBFa1dRVTBZd3FZUFJ5RUFnOGd6c1FSc2p6dEJZU3ozd3I3RUgzTlhMUi9DTWNNNG5CMW1uTTNDZ0J0Ci0tLS0tRU5EIENFUlRJRklDQVRFLS0tLS0K\n    client-key-data: LS0tLS1CRUdJTiBSU0EgUFJJVkFURSBLRVktLS0tLQpNSUlFcEFJQkFBS0NBUUVBcE9zeHlLdTd2ZHFaK3lwcnlTeVVXMi9FRUswejJreFEwTFRDRlpUc3NBYWNNRHRKCk9ONGM2L3MxdllJcUpoVEZ0U3l2c0dNRUNsV1p2V0JYUXhNanRvM1U0bTFia1M0OHY5RFRRSFU1dy9HbFRPczEKNVVZVjY2RStxMlcrMk1pTW91ckFDUXprL0VHMjZyL1lmVnpZYXcvWHpjVW1Mek5yMnlFZWpuM2tFRHFBL01ZSwowVXRIa01mdnJOb1hHbEUxa1NZclY5cEgyYzhpZVZmaHJXbnVRZFlodFRaOU5BQzhMbHNEekF2cG9yb2xGSzVnClNEa3drNFFkS3NTQU1RZ2lvNXR5b1lZanJnTW04ZUk1L3NTdGRJQ0p3Z2ZaSzh1Y1VyYlRHK1FaOXY1RTZPYzMKVkNNa3o0THpyRmU0MDl2MDBhdmpockorZVJmSUVxN3YwTFFwUndJREFRQUJBb0lCQUJJZDhrU2d0UW1vdTVTdgpkdExOVG1qekVMOWlQNW1DRzdpcHVzNkRJek05THFoUHd2MzN6SWFSL0xmYVZrWURyeXAxZzhGbFJ6clpaMys1CjF5dzdySWN2OG95RFJmVmZkblg5KzA4UDhhNFlYRGZrZVBHOGJza0pXQ2lkRDBlaVZHekxUQmhTYmM5V2FzRkUKSFFTOGo5dkhERWFERzJ4QkFsNjZ0ekFoSFU0NDZlKzk4VTFtNzZUZHBuVXVXc1JBTnEzZzJnSk9XUE56VWRCSwo5cjNva01HODh1TmxRanh4L05OQTZ1SGsxazdzVWovd3JaSEVZQVlRZUhBK0xMeXlCSHNiRGdqS3FVZ2hvY3d4CkYrYzdpcklMWXBJcHpyU2o5bG43ck1YWUVJOHpFOExSV1dDR3N5ZmxyU1dReEZNbXBzbVpMTENKeWhJaVQ2UWMKMGRqVnVJRUNnWUVBeitrWjlFbWlxTlRmVkhOMFNtbEtLUlhDOWltcU1vWjhBenA4UW1XR1M0RGM4eS9qbmpENQo4YUtSelZUWlUxdkFsakxaRUwzVldUZUxoR1Q2SkxVSkQ3R2lJV20yOUM3emZNUGxQcGRoQ2M0Nm5zKzNIYi92Cm91Q2VwU2NURmxZdU1DTSs3ZVIzOUwrT3gxNEZqSk1iOUVDN090VE0vL2JiaGlmY0RvVVgwb0VDZ1lFQXl4QncKMURnL3hveGJhV1ZJYmpYSXZGM1I1MlJDUjZXeitRUkVKTTVGRTU4NHM1NjVoY0VCVGo2UUo3S3RxZmVXUVpabQpRejFOVzdWWXJLamxRZm5oYVk5bjRVVGV0RGxhVGJlZWtuWG1HcTFLLzVxaU0wRHoyaFhmcjc0UUdQaXIvYnYyCndhbU43MDdGNUlxUE1iL2plVGt6dGc2aDdoZXdvUTQwazhGdUI4Y0NnWUVBajVsdmpMT0RQbHJ3K1hKWXdzQmcKTVdwUFl4ZzU3blhHbDdCQWZOZUVYd2ZkRTdaaTN6THluenRxdXNnODVuODcwRUhFZlBTd3M5TlNjSm9SejJLZQpwSkZLNndzS0N6T1dodmtDa0MyY0gxcXFVR0FsR000bHBIakIrazIzdURqRDVBbWtBRWxKdE9qTm85UER2MmtuCjZKY0Era3hhWHZ4UWVTTjBzUzZwMm9FQ2dZQXV6akZUbVV1Sjlsd3pwUGJYQUdxdWtHbUxqbDZBcVQ4Y2pORXcKTXFOVmJJUGpVeGlzTGRxaE1HYUYzL2VMajlnQWNpeE1IMXN2WWxONEtNMy9NUnUxK3lvVWtJMU11Vk9KU21PdwptcUJaVWN4UnNsRGt3M254c00wSWN5Uyt2TUxZRDNWSEdrL3U4eGRHSUhIMUk2ZkpEMWhPQkgxcXBlYyttRW1pCkxSbXhqUUtCZ1FEQXlNa1RLcWRVK3R1OGxtclNESkNjMlB6c1pDakhVUEtlci9LZ1R1a01JRFNobU5rcHQwM0sKSTV1R1RDeWd2eHllR3crclQ1VUVDY3NFcGlQaXEwaFIydmxNc1p5Zy8yNjZ1emxvNDlYTTlBYzNPL1QrR2dYdAptVHlaQjVTcTBEL0EwUlo5TnhuWDlWTlVucGVNY3F4MUkwRkJXaWpORkN6YjFCZUNlVEY3clE9PQotLS0tLUVORCBSU0EgUFJJVkFURSBLRVktLS0tLQo=\n",
+            "kubeconfig_path": "/home/rakeshk/work_dir/mlops/infra/dev-kind-config",
+            "name": "dev-kind",
+            "node_image": "localhost:9001/kindest/node:default",
+            "timeouts": null,
+            "wait_for_ready": true
+          },
+          "sensitive_attributes": [],
+          "identity_schema_version": 0,
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjozMDAwMDAwMDAwMDAsImRlbGV0ZSI6MzAwMDAwMDAwMDAwLCJ1cGRhdGUiOjMwMDAwMDAwMDAwMH19"
+        }
+      ]
+    }
+  ],
+  "check_results": null
+}
