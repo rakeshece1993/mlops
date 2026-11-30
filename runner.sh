@@ -37,7 +37,7 @@ infra() {
       registry:2
   fi
 
-  cat .auth/password | docker login "${dev_lcr}" -u "${lcr_user}" --password-stdin
+  docker login "${dev_lcr}" -u "${lcr_user}" --password-stdin < .auth/password
 
   SRC_IMAGE="docker.io/kindest/node:v1.37.0"
   DEST_IMAGE="${dev_lcr}/kindest/node:default"
@@ -87,7 +87,7 @@ infra() {
 }
 
 deploy() {
-  cat .auth/password | docker login "${dev_lcr}" -u "${lcr_user}" --password-stdin
+  docker login "${dev_lcr}" -u "${lcr_user}" --password-stdin < .auth/password
 
   for s in $services; do
     docker build -t "${dev_lcr}/$s:${tags}" -f "Dockerfile/$s-dockerfile" .
@@ -141,7 +141,7 @@ destroy() {
   docker container prune -f
   docker volume ls -q -f dangling=true | grep -E '^[0-9a-f]{64}$' | xargs -r docker volume rm
   docker builder prune -a -f
-  docker rm -f $(docker ps -aq)
+  docker ps -aq | xargs -r docker rm -f
   if [ "${2:-}" = "--all" ]; then docker image prune -a -f; else docker image prune -f; fi
   echo "=== After ==="; df -h / /var/lib/docker 2>/dev/null; docker system df
 }

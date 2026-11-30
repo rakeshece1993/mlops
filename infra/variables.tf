@@ -1,12 +1,12 @@
 variable "resource_name" {
-  type = string
+  type        = string
   description = "cluster name"
 }
 variable "env_name" {
-  type = string
+  type        = string
   description = "environment"
 }
-variable "node_image" { 
-    type = string 
-    description = " pulling image from local repo"
-    }
+variable "node_image" {
+  type        = string
+  description = " pulling image from local repo"
+}
