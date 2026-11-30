@@ -117,7 +117,9 @@ trivy_cmd() {
     trivy "$@"
   else
     docker run --rm -v /var/run/docker.sock:/var/run/docker.sock \
-      -v trivy-cache:/root/.cache "$TRIVY_IMAGE" "$@"
+      -v trivy-cache:/root/.cache \
+      -v "$(git rev-parse --show-toplevel):/work:ro" -w /work \
+      "$TRIVY_IMAGE" "$@"
   fi
 }
 
