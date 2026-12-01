@@ -23,6 +23,11 @@ resource "kind_cluster" "mlops" {
         host_port      = 8443
       }
     }
+
+    # worker node: workloads schedule here
+    node {
+      role = "worker"
+    }
   }
 }
 
@@ -38,6 +43,8 @@ resource "null_resource" "registry_wiring" {
     interpreter = ["/bin/bash", "-c"]
     command     = <<-EOT
       set -e
+      # fail clearly if the registry container is missing (instead of hiding it)
+      docker inspect local-registry >/dev/null 2>&1 || { echo "local-registry container not found" >&2; exit 1; }
       docker network connect kind local-registry 2>/dev/null || true
       nodes=$(docker ps --filter "label=io.x-k8s.kind.cluster=${kind_cluster.mlops.name}" --format '{{.Names}}')
       [ -n "$nodes" ] || { echo "no kind nodes found" >&2; exit 1; }
