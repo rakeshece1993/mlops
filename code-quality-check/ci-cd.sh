@@ -276,7 +276,7 @@ create_config_service_map() {
   local key
   local value
   key="$(echo "$s" | tr '[:lower:]' '[:upper:]')_URL"
-  value="http://${s}-mlops-service.platform.svc.cluster.local"
+  value="http://${s}-mlops-service.${ns}.svc.cluster.local"
 
   echo "$ctx $ns $s -> $key"
 
@@ -320,6 +320,7 @@ deploy_services() {
       --kube-context "$ctx" -n "$ns" \
       --rollback-on-failure --wait --timeout "$HELM_TIMEOUT"
   done
+  kubectl --context "$ctx" rollout restart deploy --all -n "$ns"
 }
 
 run_release() {

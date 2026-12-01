@@ -10,8 +10,10 @@ services="gateway catalog assistant llm"
 usage() {
   echo "
 1.) bash $0 infra     create local registry, kubernetes cluster and gateway
-2.) bash $0 deploy    build, push and deploy the services
-3.) bash $0 destroy   remove the cluster and clean up docker (add --all to also remove unused images)
+2.) bash $0 release    check the ci and build, push and deploy the services
+3.) bash $0 check   check the ci and build, push
+4.) bash $0 destroy   remove the cluster and clean up docker (add --all to also remove unused images)
+
 "
 }
 
@@ -87,40 +89,11 @@ infra() {
   kubectl --context "$kube_ctx" apply -f deployments/api-eg/eg.yaml
 }
 
-deploy() {
-  docker login "${dev_lcr}" -u "${lcr_user}" --password-stdin < .auth/password
-
-  for s in $services; do
-    docker build -t "${dev_lcr}/$s:${tags}" -f "Dockerfile/$s-dockerfile" .
-  done
-  for s in $services; do
-    echo "Pushing to local repo: ${dev_lcr}/$s:${tags}"
-    docker push "${dev_lcr}/$s:${tags}"
-  done
-
-  echo "List all pushed images"
-  curl -s -u "${lcr_user}:$(cat .auth/password)" "http://localhost:9001/v2/_catalog" | jq -r .
-
-  kube_ctx=$(terraform -chdir=infra output -raw context)
-  lcr_pass=$(cat .auth/password)
-
-  for s in $services; do
-    ns=$(yq -r '.namespace' "deployments/mlops-app/valuesDir/${s}.yaml")
-
-    kubectl --context "${kube_ctx}" create namespace "${ns}" --dry-run=client -o yaml \
-      | kubectl --context "${kube_ctx}" apply -f -
-    kubectl --context "${kube_ctx}" -n "${ns}" get cm service-map-urls >/dev/null 2>&1 || \
-      kubectl apply --context "${kube_ctx}" -f deployments/serviceMap.yaml -n "${ns}"
-
-    kubectl --context "${kube_ctx}" -n "${ns}" get secret lcr-cred >/dev/null 2>&1 || \
-      kubectl --context "${kube_ctx}" -n "${ns}" create secret docker-registry lcr-cred \
-        --docker-server="${dev_lcr}" --docker-username="${lcr_user}" --docker-password="${lcr_pass}"
-
-    helm upgrade --install "${s}" ./deployments/mlops-app \
-      -f "deployments/mlops-app/valuesDir/${s}.yaml" \
-      --set-string image.repository="${dev_lcr}/$s:${tags}" \
-      --kube-context "${kube_ctx}" -n "${ns}"
-  done
+releasae() {
+  bash code-quality-check/ci-cd.sh release
+}
+check() {
+  bash code-quality-check/ci-cd.sh check
 }
 
 destroy() {
@@ -149,7 +122,9 @@ destroy() {
 
 case "${1:-}" in
   infra)   infra ;;
-  deploy)  deploy ;;
+  check) check ;;
+  releasae)  releasae ;;
   destroy) destroy "$@" ;;
+
   *)       usage; exit 1 ;;
 esac

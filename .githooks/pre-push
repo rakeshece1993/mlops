@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# args: $1 = remote name, $2 = remote URL
+# stdin: <local ref> <local sha> <remote ref> <remote sha>
+
+while read -r local_ref local_sha remote_ref remote_sha; do
+  # skip branch deletions (local sha is all zeros)
+  [[ "$local_sha" =~ ^0+$ ]] && continue
+
+  branch="${remote_ref#refs/heads/}"
+
+  case "$branch" in
+    main|master|release|release/*|release-*)
+      echo "pre-push: running release check for $branch"
+      bash code-quality-check/ci-cd.sh release || {
+        echo "release check failed, push aborted" >&2
+        exit 1
+      }
+      ;;
+  esac
+done
+
+exit 0

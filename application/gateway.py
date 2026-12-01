@@ -10,11 +10,6 @@ SERVICE_NAME = os.path.splitext(os.path.basename(__file__))[0]
 CATALOG_URL = os.getenv("CATALOG_URL", "http://localhost:8002")
 ASSISTANT_URL = os.getenv("ASSISTANT_URL", "http://localhost:8003")
 
-print(f"""
-Gateway service will connect to 
-{CATALOG_URL}
-{ASSISTANT_URL}
-""")
 
 @cdn.get("/healthz")
 def health():
