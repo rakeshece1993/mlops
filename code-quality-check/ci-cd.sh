@@ -308,7 +308,6 @@ deploy_services() {
     || die "no cluster found in terraform output. Create the infrastructure first (bash mlops.sh infra)."
   kubectl --context "$ctx" get nodes >/dev/null \
     || die "cluster '$ctx' is not reachable. Is the kind node container running?"
-  kubectl --context "$ctx" apply -f deployments/serviceMap.yaml
   for s in $SERVICES; do
     ns=$(yq -r '.namespace' "$VALUES_DIR/$s.yaml")
     kubectl --context "$ctx" create namespace "$ns" --dry-run=client -o yaml \
