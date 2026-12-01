@@ -1,2 +1,2 @@
 #!/usr/bin/env bash
-exec bash code-quality-check/ci.sh check
+exec bash code-quality-check/ci-cd.sh check

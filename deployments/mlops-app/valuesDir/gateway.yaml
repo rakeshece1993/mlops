@@ -17,7 +17,7 @@ fullnameOverride: ""
 
 envFrom:
   - configMapRef:
-      name: service-map-urls
+      name: service-map-urls-db
 
 
 # This is for setting Kubernetes Annotations to a Pod.

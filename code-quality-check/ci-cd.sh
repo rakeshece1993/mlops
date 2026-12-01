@@ -270,6 +270,36 @@ ensure_pull_secret() {
   rm -f "$tmp"
   echo "pull secret lcr-cred is up to date in namespace $ns"
 }
+create_config_service_map() {
+  local ctx=$1 ns=$2 s=$3
+  local cm="service-map-urls-db"
+  local key
+  local value
+  key="$(echo "$s" | tr '[:lower:]' '[:upper:]')_URL"
+  value="http://${s}-mlops-service.platform.svc.cluster.local"
+
+  echo "$ctx $ns $s -> $key"
+
+  # 1. ConfigMap doesn't exist: create it with this entry
+  if ! kubectl --context "$ctx" get cm "$cm" -n "$ns" >/dev/null 2>&1; then
+    echo "configmap missing, creating with $key"
+    kubectl --context "$ctx" create cm "$cm" -n "$ns" --from-literal="$key=$value"
+    return
+  fi
+
+  # 2. ConfigMap exists: check whether the key is already there
+  local existing
+  existing=$(kubectl --context "$ctx" get cm "$cm" -n "$ns" \
+    -o go-template="{{ index .data \"$key\" }}" 2>/dev/null)
+
+  if [[ -n "$existing" && "$existing" != "<no value>" ]]; then
+    echo "present: $key=$existing"
+  else
+    echo "adding $key"
+    kubectl --context "$ctx" patch cm "$cm" -n "$ns" --type merge \
+      -p "{\"data\":{\"$key\":\"$value\"}}"
+  fi
+}
 
 deploy_services() {
   step "Deploy with helm"
@@ -284,6 +314,7 @@ deploy_services() {
     kubectl --context "$ctx" create namespace "$ns" --dry-run=client -o yaml \
       | kubectl --context "$ctx" apply -f - >/dev/null
     ensure_pull_secret "$ctx" "$ns"
+    create_config_service_map "$ctx" "$ns" "$s"
     helm upgrade --install "$s" "$CHART_DIR" \
       -f "$VALUES_DIR/$s.yaml" \
       --set-string image.repository="$REGISTRY/$s:$TAG" \

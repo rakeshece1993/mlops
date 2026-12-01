@@ -1,9 +1,0 @@
-apiVersion: v1
-kind: ConfigMap
-metadata:
-  name: service-map-urls
-data:
-    ASSISTANT_URL: http://assistant-mlops-service.platform.svc.cluster.local
-    GATEWAY_URL: http://gateway-mlops-service.platform.svc.cluster.local
-    CATALOG_URL: http://catalog-mlops-service.platform.svc.cluster.local
-    LLM_URL: http://llm-mlops-service.platform.svc.cluster.local
