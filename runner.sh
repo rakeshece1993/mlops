@@ -27,6 +27,7 @@ infra() {
     mkdir -p .auth
     htpasswd -Bbn "${lcr_user}" "${lcr_pass}" > .auth/htpasswd
     echo "${lcr_pass}" > .auth/password && chmod 600 .auth/password
+    sleep 3
     docker run -d --restart=always --name local-registry \
       -v "$(pwd)/.auth:/auth" \
       -e REGISTRY_AUTH=htpasswd \

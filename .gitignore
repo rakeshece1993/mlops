@@ -11,3 +11,4 @@ artifacts/
 *.tfstate.*
 .terraform/
 *.tfplan
+infra/terraform.tfstate.d/*

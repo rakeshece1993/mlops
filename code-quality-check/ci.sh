@@ -287,7 +287,7 @@ deploy_services() {
       -f "$VALUES_DIR/$s.yaml" \
       --set-string image.repository="$REGISTRY/$s:$TAG" \
       --kube-context "$ctx" -n "$ns" \
-      --atomic --wait --timeout "$HELM_TIMEOUT"
+      --rollback-on-failure --wait --timeout "$HELM_TIMEOUT"
   done
 }
 
