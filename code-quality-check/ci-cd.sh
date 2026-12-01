@@ -320,7 +320,7 @@ deploy_services() {
       --kube-context "$ctx" -n "$ns" \
       --rollback-on-failure --wait --timeout "$HELM_TIMEOUT"
   done
-  kubectl --context "$ctx" rollout restart deploy --all -n "$ns"
+  kubectl --context "$ctx" rollout restart deploy -n "$ns"
 }
 
 run_release() {
