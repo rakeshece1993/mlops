@@ -1,6 +1,6 @@
 # Local MLOps Platform: Infra and CI/CD Guide
 
-This guide describes how the local platform is built and how `runner.sh` (infrastructure) and `code-quality-check/ci.sh` (CI/CD) work together. Nothing here depends on a hosted CI product. Everything runs on the VM with Docker, Terraform, kubectl, Helm and git.
+This guide describes how the local platform is built and how `runner.sh` (infrastructure) and `code-quality-check/ci-cd.sh` (CI/CD) work together. Nothing here depends on a hosted CI product. Everything runs on the VM with Docker, Terraform, kubectl, Helm and git.
 
 ## 1. What the platform is
 
@@ -10,7 +10,7 @@ This guide describes how the local platform is built and how `runner.sh` (infras
 | Kubernetes | kind cluster `dev-kind`, created by Terraform (`infra/`) |
 | Gateway | Envoy Gateway (Gateway API), HTTPS only, host port `8443` -> node port `30443` -> Envoy `10443` |
 | Services | `gateway`, `catalog`, `assistant`, `llm` (ollama), deployed with one Helm chart (`deployments/mlops-app`) |
-| CI/CD | `code-quality-check/ci.sh` with two modes: `check` and `release` |
+| CI/CD | `code-quality-check/ci-cd.sh` with two modes: `check` and `release` |
 | Triggers | git hooks in `.githooks/` |
 
 ## 2. Project layout
@@ -19,11 +19,11 @@ This guide describes how the local platform is built and how `runner.sh` (infras
 mlops/
 ├── runner.sh                    # infrastructure: infra | deploy | destroy
 ├── code-quality-check/
-│   └── ci.sh                    # CI/CD: check | release
+│   └── ci-cd.sh                    # CI/CD: check | release
 ├── .githooks/
-│   ├── pre-commit               # runs: ci.sh check
-│   ├── post-commit              # on main: ci.sh release
-│   └── post-merge               # on main: ci.sh release
+│   ├── pre-commit               # runs: ci-cd.sh check
+│   ├── post-commit              # on main: ci-cd.sh release
+│   └── post-merge               # on main: ci-cd.sh release
 ├── infra/                       # Terraform (kind cluster, registry wiring)
 ├── deployments/
 │   ├── mlops-app/               # Helm chart
@@ -43,7 +43,7 @@ mlops/
  code change
      |
      v
- git commit ──pre-commit──> ci.sh check ──fail──> commit cancelled
+ git commit ──pre-commit──> ci-cd.sh check ──fail──> commit cancelled
      |                           |pass
      v                           v
  commit created
@@ -52,7 +52,7 @@ mlops/
      |--- no  ──> done (only check ran)
      |
      v yes
- post-commit / post-merge ──> ci.sh release
+ post-commit / post-merge ──> ci-cd.sh release
                                  |
                                  v
                   guard -> check -> push images -> helm deploy
@@ -64,13 +64,14 @@ mlops/
 
 ## 4. runner.sh: infrastructure
 
-`runner.sh` builds and removes the environment. CI (`ci.sh release`) deploys applications into it but does not create it.
+`runner.sh` builds and removes the environment. CI (`ci-cd.sh release`) deploys applications into it but does not create it.
 
 | Mode | What it does |
 |---|---|
 | `infra` | Starts or reuses the local registry, connects it to the `kind` network, runs Terraform to create the kind cluster, wires containerd to the registry (`hosts.toml`), installs Envoy Gateway with Helm, creates the TLS secret `api-gateway-tls` if missing, applies `deployments/api-eg/eg.yaml` |
-| `deploy` | Deploys the services with Helm |
 | `destroy` | Runs `terraform destroy` and removes the environment |
+| `check` | Run the CI and build and test|
+| `release` | Run CI and CD and deploy |
 
 Important rules the script follows:
 
@@ -88,7 +89,7 @@ Typical use:
 ./runner.sh destroy    # tear everything down
 ```
 
-## 5. ci.sh: CI/CD
+## 5. ci-cd.sh: CI/CD
 
 One bash script, `set -Eeuo pipefail`. Any failing step stops the run with a clear message.
 
