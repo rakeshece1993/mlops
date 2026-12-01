@@ -2,10 +2,8 @@
 set -uo pipefail
 
 dev_lcr="localhost:9001"
-tags="0.1"
 lcr_user="lcr-admin"
 gw_ns="envoy-gateway-system"
-services="gateway catalog assistant llm"
 
 usage() {
   echo "
@@ -89,11 +87,12 @@ infra() {
   kubectl --context "$kube_ctx" apply -f deployments/api-eg/eg.yaml
 }
 
-releasae() {
-  bash code-quality-check/ci-cd.sh release
+release() {
+  exec bash code-quality-check/ci-cd.sh release
+
 }
 check() {
-  bash code-quality-check/ci-cd.sh check
+  exec bash code-quality-check/ci-cd.sh check
 }
 
 destroy() {
@@ -123,7 +122,7 @@ destroy() {
 case "${1:-}" in
   infra)   infra ;;
   check) check ;;
-  releasae)  releasae ;;
+  release)  release ;;
   destroy) destroy "$@" ;;
 
   *)       usage; exit 1 ;;
